@@ -204,6 +204,185 @@
   .rewardChip.collect { animation: chipCollect .8s ease-out; }
   @keyframes chipCollect { 20% { transform: scale(1.35); filter: brightness(1.6); } }
   .rider[hidden], .finish[hidden] { display: none; }
+  .rider .rwrap { position: absolute; inset: 0; }
+  .rwrap.hop { animation: hop .34s ease-out; }
+  .rwrap.hopBig { animation: hopBig .6s ease-in-out; }
+  @keyframes hop { 50% { transform: translateY(-2.4cqw); } }
+  @keyframes hopBig { 45% { transform: translateY(-4.2cqw); } }
+  .rwrap.wipe { animation: wipe .75s ease-in forwards; }
+  @keyframes wipe { 30% { transform: rotate(160deg) translate(.6cqw, .5cqw); } 100% { transform: rotate(540deg) translate(2cqw, 9cqw); opacity: 0; } }
+  .skcol.slamming { animation: colShake .3s ease-in-out; }
+  @keyframes colShake { 25% { margin-top: -.35cqw; } 50% { margin-top: .3cqw; } 75% { margin-top: -.2cqw; } }
+  .frame.shake { animation: frameShake .32s ease-in-out; }
+  @keyframes frameShake { 20% { transform: translate(.35cqw, -.25cqw); } 45% { transform: translate(-.3cqw, .2cqw); } 70% { transform: translate(.18cqw, .12cqw); } }
+  .dust {
+    position: absolute; width: 6cqw; height: 2.2cqw; border-radius: 50%; pointer-events: none; z-index: 7;
+    background: radial-gradient(closest-side, rgba(230,220,205,.55), transparent 75%);
+    animation: dustPuff .55s ease-out forwards;
+  }
+  @keyframes dustPuff { from { transform: scale(.4); opacity: 1; } to { transform: scale(1.8); opacity: 0; } }
+
+  /* big center feature callout */
+  .callout {
+    position: absolute; left: 50%; top: 9cqw; transform: translateX(-50%); z-index: 12;
+    font-weight: 800; font-size: 3cqw; letter-spacing: .18cqw; white-space: nowrap;
+    color: var(--gold); text-shadow: 0 .18cqw 0 rgba(0,0,0,.6), 0 0 2.6cqw rgba(251,191,36,.7);
+    opacity: 0; pointer-events: none;
+  }
+  .callout.show { animation: calloutPop 1.15s ease-out forwards; }
+  @keyframes calloutPop { 0% { opacity: 0; transform: translateX(-50%) scale(.55); } 12% { opacity: 1; transform: translateX(-50%) scale(1.14); } 22% { transform: translateX(-50%) scale(1); } 80% { opacity: 1; } 100% { opacity: 0; transform: translateX(-50%) scale(1); } }
+  .fxpop {
+    position: absolute; z-index: 11; font-weight: 800; font-size: 1.6cqw; white-space: nowrap; pointer-events: none;
+    color: var(--c-title); text-shadow: 0 0 1.2cqw var(--c-title-glow), 0 .1cqw 0 rgba(0,0,0,.5);
+    animation: fxRise .85s ease-out forwards;
+  }
+  @keyframes fxRise { from { opacity: 0; transform: translateY(.6cqw); } 20% { opacity: 1; } to { opacity: 0; transform: translateY(-2.6cqw); } }
+  .wedge {
+    position: absolute; z-index: 6; width: 0; height: 0; pointer-events: none;
+    border-left: 2.4cqw solid transparent; border-bottom: 1.5cqw solid #fb923c;
+    filter: drop-shadow(0 0 .8cqw rgba(251,146,60,.8));
+    animation: wedgeIn .25s ease-out;
+  }
+  @keyframes wedgeIn { from { transform: scaleY(0); } }
+
+  /* ---------- SHORT FUSE (bomb concept) ---------- */
+  .bombTile {
+    width: 78%; height: 78%; border-radius: 50%; position: relative;
+    background: radial-gradient(circle at 34% 30%, #4a4a55, #16161c 75%);
+    box-shadow: inset 0 0 0 .14cqw rgba(255,255,255,.14), 0 0 1cqw rgba(0,0,0,.6);
+  }
+  .bombTile::before { /* fuse spark */
+    content: ""; position: absolute; top: -.4cqw; right: 12%; width: .5cqw; height: .5cqw; border-radius: 50%;
+    background: #fde68a; box-shadow: 0 0 .8cqw #fb923c; animation: sparkle .5s ease-in-out infinite alternate;
+  }
+  @keyframes sparkle { from { transform: scale(.7); } to { transform: scale(1.25); } }
+  .bombTile.cross { box-shadow: inset 0 0 0 .18cqw #38bdf8, 0 0 1cqw rgba(56,189,248,.5); }
+  .bombTile.big { box-shadow: inset 0 0 0 .18cqw #f87171, 0 0 1cqw rgba(248,113,113,.5); }
+  .bombTile.collect { box-shadow: inset 0 0 0 .18cqw #fbbf24, 0 0 1cqw rgba(251,191,36,.55); }
+  .fuseN {
+    position: absolute; right: -.35cqw; bottom: -.35cqw; min-width: 1.5cqw; height: 1.5cqw; border-radius: .75cqw;
+    background: #fff; color: #111; font-weight: 800; font-size: 1.05cqw;
+    display: flex; align-items: center; justify-content: center; padding: 0 .25cqw;
+  }
+  .fuseN.tick { animation: fusePulse .4s ease-out; }
+  @keyframes fusePulse { 40% { transform: scale(1.5); background: #fde68a; } }
+  .coinTile {
+    width: 70%; height: 70%; border-radius: 50%;
+    background: radial-gradient(circle at 35% 30%, #fde68a, #b45309 80%);
+    box-shadow: inset 0 0 0 .14cqw rgba(255,255,255,.35), 0 0 .9cqw rgba(251,191,36,.5);
+    display: flex; align-items: center; justify-content: center;
+    font-weight: 800; font-size: 1.15cqw; color: #431407;
+  }
+  .cell.blast { background: rgba(251,146,60,.55); box-shadow: inset 0 0 0 .12cqw #fb923c, 0 0 1.4cqw rgba(251,146,60,.8); }
+  .bombTile.fizzle { filter: grayscale(1) brightness(.6); }
+  .bombTile.fizzle::before { display: none; }
+
+  /* ---------- BAO OUT (swell concept) ---------- */
+  .steamWave {
+    position: absolute; inset: 0; z-index: 9; pointer-events: none;
+    background: linear-gradient(0deg, rgba(158,243,255,.32), transparent 60%);
+    animation: steamUp .8s ease-out forwards;
+  }
+  @keyframes steamUp { from { transform: translateY(100%); opacity: 1; } to { transform: translateY(-30%); opacity: 0; } }
+  .cell { position: relative; }
+  .cell.covered .gem, .cell.covered .wildTile { display: none; }
+  .gem.g2 { position: absolute; width: 158%; height: 158%; left: -4%; top: -4%; z-index: 3; filter: drop-shadow(0 0 1cqw rgba(255,255,255,.25)); animation: swellIn .45s cubic-bezier(.3,1.4,.5,1); }
+  @keyframes swellIn { from { transform: scale(.6); } }
+  .goldGiant {
+    position: absolute; width: 158%; height: 158%; left: -4%; top: -4%; z-index: 3; border-radius: 1cqw;
+    background: radial-gradient(circle at 35% 30%, #fde68a, #d97706 80%);
+    box-shadow: inset 0 0 0 .16cqw #fff7d6, 0 0 1.6cqw rgba(251,191,36,.8);
+    display: flex; align-items: center; justify-content: center;
+    font-weight: 800; font-size: 1.3cqw; color: #431407; animation: baoPulse 1.4s ease-in-out infinite alternate;
+  }
+  @keyframes baoPulse { to { filter: brightness(1.25); } }
+  .oilChip {
+    position: absolute; z-index: 10; font-weight: 800; font-size: 1.4cqw; color: #431407; white-space: nowrap;
+    background: radial-gradient(circle at 35% 30%, #fdba74, #d97706 85%);
+    border-radius: 50%; padding: .8cqw .7cqw; box-shadow: 0 0 1.3cqw rgba(251,146,60,.8);
+    transition: left .5s ease-in, top .5s ease-in, transform .5s ease-in;
+  }
+  .countPill {
+    position: absolute; left: 50%; top: 6.4cqw; transform: translateX(-50%); z-index: 11;
+    font-weight: 800; font-size: 1.5cqw; letter-spacing: .14cqw; color: #fff;
+    background: rgba(9,12,19,.8); border: .1cqw solid var(--c-title); border-radius: 1cqw; padding: .5cqw 1.4cqw;
+    opacity: 0; transition: opacity .2s; pointer-events: none; white-space: nowrap;
+  }
+  .countPill.show { opacity: 1; }
+
+  /* ---------- bonus HUD ---------- */
+  .bonusHud {
+    position: absolute; left: 2cqw; top: 2cqw; z-index: 8; display: flex; flex-direction: column; gap: .55cqw;
+    background: rgba(9,12,19,.72); border: .09cqw solid var(--bar-border); border-radius: .9cqw; padding: .9cqw 1.3cqw;
+  }
+  .bonusHud[hidden] { display: none; }
+  .bonusHud .bh { display: flex; align-items: center; gap: .7cqw; font-weight: 600; font-size: 1cqw; letter-spacing: .12cqw; color: var(--label); }
+  .bonusHud .bh b { font-weight: 800; font-size: 1.4cqw; color: #fff; font-variant-numeric: tabular-nums; }
+  .helm { width: 1.35cqw; height: 1.1cqw; border-radius: .7cqw .7cqw .2cqw .2cqw; background: #fbbf24; box-shadow: inset 0 -.25cqw 0 rgba(0,0,0,.25); }
+  .helm.lost { background: #39445a; box-shadow: none; }
+  .frame.bonusMode { border-color: rgba(251,191,36,.55); }
+
+  /* ---------- bonus-buy menu ---------- */
+  .buyMenu { position: absolute; inset: 0; z-index: 20; background: rgba(5,7,12,.74); display: flex; align-items: center; justify-content: center; }
+  .buyMenu[hidden] { display: none; }
+  .bmPanel {
+    width: 60cqw; max-height: 52cqw; overflow-y: auto;
+    background: #131824; border: .1cqw solid var(--bar-border); border-radius: 1.4cqw;
+    padding: 2cqw 2.4cqw; display: flex; flex-direction: column; gap: 1.3cqw;
+  }
+  .bmTitle { font-weight: 800; font-size: 2cqw; letter-spacing: .24cqw; color: var(--c-title); text-align: center; }
+  .bmCards { display: flex; flex-direction: column; gap: 1cqw; }
+  .bmCard {
+    display: flex; align-items: center; gap: 1.5cqw; font: inherit; text-align: left; cursor: pointer;
+    background: #1a2233; border: .1cqw solid var(--panel-edge); border-radius: 1cqw; padding: 1cqw 1.4cqw;
+    transition: border-color .15s, background .15s;
+  }
+  .bmCard:hover { border-color: var(--c-title); background: #202a40; }
+  .bmCard .cost {
+    flex: none; min-width: 7.5cqw; text-align: center; font-weight: 800; font-size: 1.6cqw; color: var(--gold);
+    background: rgba(251,191,36,.1); border: .1cqw solid rgba(251,191,36,.35); border-radius: .7cqw; padding: .55cqw .6cqw;
+  }
+  .bmCard .t { font-weight: 800; font-size: 1.4cqw; color: #fff; letter-spacing: .06cqw; }
+  .bmCard .d { font-weight: 500; font-size: 1.1cqw; color: var(--muted); line-height: 1.45; margin-top: .25cqw; }
+  .bmClose {
+    align-self: center; font: inherit; font-weight: 600; font-size: 1.2cqw; color: var(--label); cursor: pointer;
+    background: var(--sat-body); border: .1cqw solid var(--sat-border); border-radius: 2cqw; padding: .6cqw 2.6cqw;
+  }
+  .bmClose:hover { border-color: #7090b0; }
+
+  /* ---------- feature cards with diagrams ---------- */
+  .featGrid { display: grid; grid-template-columns: 1fr; gap: 9px; }
+  .featCard { display: flex; gap: 13px; align-items: center; background: var(--ground); border: 1px solid var(--panel-edge); border-radius: 10px; padding: 11px 13px; }
+  .featCard .fname { font-weight: 800; font-size: 13px; color: var(--ink); margin-bottom: 3px; }
+  .featCard .fdesc { font-size: 12.5px; color: var(--muted); line-height: 1.45; }
+  .diag {
+    flex: none; width: 76px; height: 56px; position: relative; overflow: hidden;
+    background: #0d1118; border: 1px solid #1c2434; border-radius: 8px;
+    display: flex; align-items: flex-end; justify-content: center; gap: 5px; padding: 9px 11px;
+  }
+  .diag .bar { width: 11px; border-radius: 2.5px 2.5px 0 0; background: #2c384e; }
+  .diag .bar.acc { background: var(--dg, #7dd3fc); box-shadow: 0 0 7px var(--dg-glow, rgba(125,211,252,.5)); }
+  .diag .chipD {
+    position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%);
+    font-weight: 800; font-size: 12px; color: #1a1206; background: linear-gradient(180deg, #fde68a, #f59e0b);
+    border-radius: 5px; padding: 4px 8px; box-shadow: 0 0 9px rgba(251,191,36,.55); white-space: nowrap;
+  }
+  .diag .lbl { position: absolute; top: 4px; right: 6px; font-weight: 800; font-size: 10px; color: var(--dg, #7dd3fc); }
+  .diag .upArrow { position: absolute; width: 0; height: 0; border-left: 6px solid transparent; border-right: 6px solid transparent; border-bottom: 9px solid var(--dg, #7dd3fc); }
+  .diag .dnArrow { position: absolute; width: 0; height: 0; border-left: 6px solid transparent; border-right: 6px solid transparent; border-top: 9px solid #ef4444; }
+  .diag .wedgeD { position: absolute; width: 0; height: 0; border-left: 13px solid transparent; border-bottom: 9px solid #fb923c; }
+  .diag .dashArc { position: absolute; width: 26px; border-top: 2px dashed var(--dg, #7dd3fc); border-radius: 50%; height: 12px; }
+  .diag .mountD { position: absolute; inset: auto 0 0 0; height: 78%; background: #223048; clip-path: polygon(0 100%, 26% 22%, 44% 55%, 68% 0, 100% 100%); }
+  .diag .flagD { position: absolute; width: 7px; height: 7px; background: var(--gold); clip-path: polygon(0 0, 100% 30%, 0 60%); }
+  .diag .tile { position: absolute; width: 15px; height: 15px; border-radius: 3.5px; background: #2c384e; }
+  .diag .tile.acc { background: var(--dg, #7dd3fc); box-shadow: 0 0 7px var(--dg-glow, rgba(125,211,252,.5)); }
+  .diag .ringD { position: absolute; border: 2px solid var(--dg, #7dd3fc); border-radius: 50%; opacity: .75; }
+  .diag .dotD { position: absolute; width: 8px; height: 8px; border-radius: 50%; background: var(--dg, #7dd3fc); }
+  .diag .meterD { position: absolute; right: 8px; top: 8px; bottom: 8px; width: 9px; border-radius: 5px; background: #0a0e15; border: 1px solid #2c384e; }
+  .diag .meterD i { position: absolute; left: 1px; right: 1px; bottom: 1px; height: 62%; border-radius: 4px; background: var(--dg, #7dd3fc); }
+  .diag .wildD { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); width: 26px; height: 26px; border-radius: 6px; background: linear-gradient(160deg, #2b2410, #171004); box-shadow: inset 0 0 0 2px var(--gold); color: var(--gold); font-weight: 800; font-size: 11px; display: flex; align-items: center; justify-content: center; }
+  .diag .spinD { position: absolute; left: 50%; top: 50%; width: 26px; height: 26px; transform: translate(-50%, -50%); border: 2.5px solid var(--dg, #7dd3fc); border-top-color: transparent; border-radius: 50%; }
+  .diag .xD { position: absolute; font-weight: 800; font-size: 13px; color: #ef4444; }
 
   /* empty-slot (concept 3) */
   .ghostBoard .cell { background: transparent; box-shadow: none; border: .09cqw dashed rgba(255,255,255,.13); }
@@ -322,11 +501,11 @@
   <header>
     <div class="eyebrow">Interactive slot concept &mdash; pitch frame</div>
     <h1>Three ideas, one familiar cabinet.</h1>
-    <p class="lede">Slot concepts, each playable as a live demo inside the <strong>same cabinet our released games ship with</strong>. Concept 1 is ready now &mdash; two more are on the way. <strong>Press SPIN</strong> (or spacebar) to play it: the art is placeholder, the gameplay flow is real. Full details sit under the game frame.</p>
+    <p class="lede">Three slot concepts, each playable as a live demo inside the <strong>same cabinet our released games ship with</strong>. Pick a concept, <strong>press SPIN</strong> (or spacebar) &mdash; and open the <strong>green button</strong> to buy and demo each bonus mode. The art is placeholder; the gameplay flow is real. Full rules with diagrams sit under the game frame.</p>
     <div class="tabs" role="tablist" aria-label="Concepts">
       <button class="tab" role="tab" id="tab-c1" aria-selected="true" style="--tabc:#f472b6"><span class="dot"></span><span><span class="n">CONCEPT 1&ensp;</span>Grind Line</span></button>
-      <button class="tab" role="tab" id="tab-dragon" aria-selected="false"><span class="dot"></span><span><span class="n">CONCEPT 2&ensp;</span>Coming soon</span></button>
-      <button class="tab" role="tab" id="tab-slot3" aria-selected="false"><span class="dot"></span><span><span class="n">CONCEPT 3&ensp;</span>Coming soon</span></button>
+      <button class="tab" role="tab" id="tab-c2" aria-selected="false" style="--tabc:#fb923c"><span class="dot"></span><span><span class="n">CONCEPT 2&ensp;</span>Short Fuse</span></button>
+      <button class="tab" role="tab" id="tab-c3" aria-selected="false" style="--tabc:#ffd93d"><span class="dot"></span><span><span class="n">CONCEPT 3&ensp;</span>Bao Out</span></button>
     </div>
   </header>
 
@@ -342,14 +521,30 @@
         <div class="meterLabel" id="meterLabel">ALARM</div>
       </div>
       <div class="rider" id="rider" hidden>
-        <div class="head"></div><div class="body"></div><div class="deck"></div>
-        <div class="wheel w1"></div><div class="wheel w2"></div>
+        <div class="rwrap" id="rwrap">
+          <div class="head"></div><div class="body"></div><div class="deck"></div>
+          <div class="wheel w1"></div><div class="wheel w2"></div>
+        </div>
       </div>
       <div class="finish" id="finish" hidden>
         <div class="fl">THE POD</div>
         <div class="rewardChip" id="rewardChip">25&times;</div>
       </div>
       <div class="speedTag" id="speedTag" hidden>SPEED 1&times;</div>
+      <div class="bonusHud" id="bonusHud" hidden>
+        <div class="bh">LIVES <span id="hudHelms" style="display:flex;gap:.35cqw;"></span></div>
+        <div class="bh">DISTANCE <b id="hudDist">0</b></div>
+        <div class="bh">SPEED <b id="hudSpeed">1&times;</b></div>
+      </div>
+    </div>
+    <div class="callout" id="callout"></div>
+    <div class="countPill" id="countPill"></div>
+    <div class="buyMenu" id="buyMenu" hidden>
+      <div class="bmPanel">
+        <div class="bmTitle" id="bmTitle">BONUS BUY</div>
+        <div class="bmCards" id="bmCards"></div>
+        <button class="bmClose" id="bmClose">CLOSE</button>
+      </div>
     </div>
 
     <div class="ghostMsg" id="ghostMsg" hidden>
@@ -408,46 +603,77 @@
       theme: { bg1: '#241a2c', bg2: '#0c0a13', glow: 'rgba(236,72,153,.26)', title: '#f472b6', titleGlow: 'rgba(236,72,153,.85)', meterHi: '#f472b6', meterLo: '#831843', amb: '#f9a8d4' },
       gems: ['#22d3ee', '#a3e635', '#f472b6', '#fb923c', '#a78bfa'],
       meterLabel: '',
+      buys: [
+        { name: 'PERFECT LINE', cost: 25, desc: 'One spin where the terrain is guaranteed to connect. The pod is still random — could be pizza, could be BONUS.', run: 'spin', opts: { forceConnect: true } },
+        { name: 'DOWNHILL JAM', cost: 100, desc: 'Straight into the bonus mountain: 3 lives, Speed starts at 1×.', run: 'bonus', opts: { lives: 3, speed: 1 } },
+        { name: 'SUPER JAM', cost: 400, desc: 'The mountain with 5 lives and Speed starting at 5× — the max-win hunting mode.', run: 'bonus', opts: { lives: 5, speed: 5 } },
+      ],
       brief: {
         logline: 'A slot where the reels become a downhill run. You always know what you are playing for: the prize locks in at the top-right BEFORE the reels land. Then the reels drop at different heights, and a skater tries to ride across their tops to reach the prize. The steeper the ride down, the bigger the win.',
         grid: '<b>1.</b> Press spin &mdash; THE POD (top right) rolls and locks this spin&rsquo;s prize: cash from 1&times; to 100&times;, or BONUS.<br><b>2.</b> The five reels land, each up to two symbol-heights higher or lower than its neighbours. Green ledges = the skater can ride them; the first red ledge = a wall.<br><b>3.</b> Symbols that sit at the same height side by side pay as a line &mdash; the reel heights create new paylines every spin.<br><b>4.</b> The skater rides from left to right. Flat or downhill keeps him going, and every height he drops adds +1&times; to his SPEED. Uphill stops him &mdash; unless a feature saves the run.<br><b>5.</b> If he reaches the last reel, he collects the pod TIMES his Speed. If he stops early, the pod is lost &mdash; but line wins still pay.',
         features: [
-          ['The Pod', 'the prize board at the finish. It locks before the reels land, so when BONUS is showing and the hill looks bad, every reel matters.'],
-          ['Speed', 'starts at 1&times;, +1&times; for every symbol-height the skater drops. A finished run pays pod &times; Speed &mdash; a steep, messy hill is worth more than a flat one.'],
-          ['Kicker', 'a ramp that launches the skater UP over a taller reel. The only way to clear a wall by jumping.'],
-          ['Slam', 'the skater stops dead at a wall&hellip; then the whole reel CRASHES down and the run continues. The last-second rescue.'],
-          ['Send It', 'stuck one reel from the prize, the skater sometimes jumps anyway. Landing it counts as a finish; missing is the biggest wipeout in the game.'],
-          ['Free spins &mdash; Downhill Jam', 'one long mountain instead of a spin counter: the skater has 3 lives, his Speed never resets and can reach 50&times;, with prize checkpoints along the way. Riding the whole mountain to the bottom IS the 15,000&times; max win.'],
+          { name: 'The Pod', what: 'the prize at the finish. It locks BEFORE the reels land, so when BONUS is showing and the hill looks bad, every reel matters.', diag: 'pod' },
+          { name: 'Speed', what: 'starts at 1&times;, +1&times; for every symbol-height the skater drops. A finished run pays pod &times; Speed &mdash; a steep hill is worth more than a flat one.', diag: 'speed' },
+          { name: 'Kicker', what: 'a ramp appears and launches the skater UP over a taller reel. The only way to clear a wall by jumping.', diag: 'kicker' },
+          { name: 'Slam', what: 'the skater stops dead at a wall&hellip; then the whole reel CRASHES down and the run continues. The last-second rescue.', diag: 'slam' },
+          { name: 'Send It', what: 'stuck one reel from the prize, the skater sometimes jumps anyway. Landing it counts as a finish; missing is the biggest wipeout in the game.', diag: 'sendit' },
+          { name: 'Downhill Jam &mdash; the bonus', what: 'one long mountain with 3 LIVES instead of a spin counter; Speed never resets and checkpoints pay along the way. Hit a BONUS pod &mdash; or buy it from the green button.', diag: 'mountain' },
         ],
         maths: [['Volatility', 'High'], ['Max win', '15,000&times;'], ['RTP target', '96.5%'], ['Bonus HR', '~1 in 315'], ['Buys', '25&times; / 100&times; / 400&times;']],
         clip: 'The pod locks on BONUS. Four reels form a perfect staircase &mdash; the fifth is a wall. The skater skids to a stop, one silent beat&hellip; SLAM &mdash; the wall crashes down, he drops in and takes the prize. And the other version clips just as hard: he goes for the jump anyway and eats the biggest wipeout in the game.',
-        demo: 'Everything you can click here is the real spin flow: the pod locking first, the reels landing at different heights, the green/red path preview, the skater run with Kicker / Slam / Send It saves, wins paying pod &times; Speed, and paylines forming where symbols line up. Placeholder shapes stand in for the final art, win sizes are illustrative, and the free-spins mountain and buy menu are not playable in this demo yet.',
+        demo: 'Everything is playable: the pod locking first, the terrain, the green/red path preview, Kicker / Slam / Send It (watch for the on-screen callouts), wins paying pod &times; Speed, paylines forming where symbols line up &mdash; and the FULL BONUS: hit a BONUS pod, or open the green button&rsquo;s buy menu to jump straight into Downhill Jam or Super Jam. Placeholder shapes stand in for the final art and win sizes are illustrative.',
       },
     },
-    dragon: {
-      name: 'CONCEPT 2', tabline: '', cols: 7, rows: 7, empty: true,
-      theme: { bg1: '#10141f', bg2: '#080b12', glow: 'rgba(125,211,252,.12)', title: '#64748b', titleGlow: 'transparent', meterHi: '#334155', meterLo: '#1e293b', amb: '#334155' },
-      gems: ['#334155', '#334155', '#334155', '#334155', '#334155'],
-      meterLabel: '&mdash;',
+    shortfuse: {
+      name: 'SHORT FUSE', tabline: 'every win burns the fuse &mdash; bombs, chain reactions and coins',
+      cols: 6, rows: 6, kind: 'bomb', hideMeter: true, noWild: true, badgeText: 'PITCH CONCEPT',
+      theme: { bg1: '#26190d', bg2: '#0d0805', glow: 'rgba(251,146,60,.24)', title: '#fb923c', titleGlow: 'rgba(251,146,60,.85)', meterHi: '#fb923c', meterLo: '#7c2d12', amb: '#fdba74' },
+      gems: ['#38bdf8', '#a3e635', '#f472b6', '#facc15', '#a78bfa'],
+      meterLabel: '',
+      buys: [
+        { name: 'SHORT FUSE', cost: 30, desc: 'Bombs land already at fuse 1 — the first win sets them off.', run: 'spin', opts: { shortFuse: true, mega: true } },
+        { name: 'DEMOLITION DAY', cost: 100, desc: 'The bonus: bombs STAY between free spins, fuses burn every spin, and every blast adds +1× to all later blasts.', run: 'bonus', opts: {} },
+        { name: 'BIG RED BUTTON', cost: 400, desc: 'Demolition Day with a guaranteed Collector bomb and a coin-showered board.', run: 'bonus', opts: { mega: true } },
+      ],
       brief: {
-        logline: 'Reserved for the second concept &mdash; it will appear here with its own theme, board, features and playable demo.',
-        grid: 'Coming soon.',
-        features: [['Watch this space', 'the second idea gets the same treatment as Grind Line.']],
-        maths: [['Volatility', '?'], ['Max win', '?'], ['RTP target', '96.5%'], ['Bonus HR', '?']],
-        clip: 'Coming soon.',
+        logline: 'A cluster slot crossed with Bomberman. Bombs land on the board with a lit FUSE that burns down one step for every tumble &mdash; keep the winning chain alive and they detonate; let the chain die and you watch them fizzle out. Different bombs blast different shapes, and one of them collects instead of destroys.',
+        grid: '<b>1.</b> 6&times;6 board &mdash; 5+ touching symbols of a kind pay, burst, and new ones drop in (a tumble).<br><b>2.</b> Bombs land as symbols with a fuse number. EVERY tumble burns every fuse down by one.<br><b>3.</b> At zero the bomb blows: a CROSS bomb takes its whole row and column, a BIG bomb a 3&times;3 area. Everything hit pays and clears.<br><b>4.</b> A blast that touches another bomb sets it off instantly, whatever its fuse says &mdash; chain reaction.<br><b>5.</b> COINS worth 1&times;&ndash;10&times; land too. Only the golden COLLECTOR bomb cashes them &mdash; when it blows, it hoovers every coin on the board.<br><b>6.</b> Chain dies while a fuse is still lit? The bomb fizzles. Every win is also a step toward the boom &mdash; that is the sweat.',
+        features: [
+          { name: 'The Fuse', what: 'bombs land showing 3, 2 or 1 &mdash; each tumble ticks every fuse down. Wins are no longer just wins: they are countdown fuel.', diag: 'fuse' },
+          { name: 'Cross &amp; Big bombs', what: 'a Cross bomb blasts its full row + column; a Big bomb a 3&times;3 area. Blasted symbols pay and clear, feeding the chain further.', diag: 'cross' },
+          { name: 'Collector bomb', what: 'the golden one. It does not destroy &mdash; it collects every coin on the board and pays the lot in one slurp.', diag: 'collect' },
+          { name: 'Chain reaction', what: 'any bomb caught in a blast detonates instantly. Two bombs near each other is a promise.', diag: 'chain' },
+          { name: 'Demolition Day &mdash; the bonus', what: 'free spins where bombs persist between spins and fuses burn once per spin; every detonation adds +1&times; to all blasts after it. Buy it from the green button.', diag: 'respin' },
+        ],
+        maths: [['Volatility', 'High'], ['Max win', '12,000&times;'], ['RTP target', '96.5%'], ['Bonus HR', '~1 in 240'], ['Buys', '30&times; / 100&times; / 400&times;']],
+        clip: 'A Collector at fuse 1, nine coins glittering across the board&hellip; and the tumble barely connects. Tick. BOOM &mdash; every coin on the board gets hoovered in one slurp. The inverse clips just as hard: the fizzle with a fortune in coins still sitting there.',
+        demo: 'Playable: bombs with live fuse countdowns, cross and 3&times;3 blasts with screen shake, chain reactions, the Collector cashing coins, the fizzle near-miss, and the full Demolition Day bonus from the green buy button. Placeholder art, illustrative win sizes.',
       },
     },
-    slot3: {
-      name: 'CONCEPT 3', tabline: '', cols: 7, rows: 7, empty: true,
-      theme: { bg1: '#10141f', bg2: '#080b12', glow: 'rgba(125,211,252,.12)', title: '#64748b', titleGlow: 'transparent', meterHi: '#334155', meterLo: '#1e293b', amb: '#334155' },
-      gems: ['#334155', '#334155', '#334155', '#334155', '#334155'],
-      meterLabel: '&mdash;',
+    baoout: {
+      name: 'BAO OUT', tabline: 'winners burst, survivors GROW &mdash; the board inflates into giants',
+      cols: 6, rows: 5, kind: 'bao', hideMeter: true, noWild: true, badgeText: 'PITCH CONCEPT',
+      theme: { bg1: '#241548', bg2: '#0f081f', glow: 'rgba(255,94,177,.3)', title: '#ffcf3e', titleGlow: 'rgba(255,207,62,.75)', meterHi: '#ffcf3e', meterLo: '#92400e', amb: '#9ef3ff' },
+      gems: ['#ff4757', '#ff9f43', '#ffd93d', '#2ee6a8', '#b06cff'],
+      meterLabel: '',
+      buys: [
+        { name: 'STREET CART', cost: 100, desc: 'All-You-Can-Eat Spins: the table is NEVER cleared and everything left grows one size at the start of every spin.', run: 'bonus', opts: {} },
+        { name: 'PRE-STEAMED', cost: 250, desc: 'The bonus starting with the board already fattened — three giants on the table from spin one.', run: 'bonus', opts: { preSwell: true } },
+        { name: 'BANQUET', cost: 400, desc: 'The bonus with the golden BAO wild on the table from spin one — it joins every count and never bursts, only grows.', run: 'bonus', opts: { golden: true, preSwell: true } },
+      ],
       brief: {
-        logline: 'Reserved for the third concept &mdash; it will appear here with its own theme, board, features and playable demo.',
-        grid: 'Coming soon.',
-        features: [['Watch this space', 'the third idea gets the same treatment as the others.']],
-        maths: [['Volatility', '?'], ['Max win', '?'], ['RTP target', '96.5%'], ['Bonus HR', '?']],
-        clip: 'Coming soon.',
+        logline: 'A pays-anywhere slot &mdash; 8 or more of a kind pays wherever the symbols sit, no lines &mdash; with one inversion: winners burst, and everything that SURVIVES grows one size. The board visibly inflates toward a table of giants, and a giant counts as every tile it covers, so the next win gets easier the longer the chain runs.',
+        grid: '<b>1.</b> 6&times;5 board of neon night-market ingredients. 8+ of a kind ANYWHERE pays &mdash; nothing to learn.<br><b>2.</b> Winners flash and burst. Then a steam wave rolls up the board and survivors puff up into 2&times;2 GIANTS.<br><b>3.</b> New ingredients rain into the gaps. A giant counts as 4 symbols &mdash; a chunky board hits &ldquo;8+&rdquo; over and over.<br><b>4.</b> When a GIANT wins, it pops into a CHILI OIL droplet showing &times;5 to &times;50 that floats on the board.<br><b>5.</b> When the chain finally ends, all oil droplets add together and multiply the whole chain&rsquo;s win in one slam.',
+        features: [
+          { name: 'Steam &amp; Swell', what: 'the signature: every tumble, winners burst and every survivor puffs up one size. The board physically inflates as the chain runs.', diag: 'upgrade' },
+          { name: 'Anywhere counts', what: '8+ of a kind pays wherever it sits &mdash; no paylines, nothing to read. A giant counts as every tile it covers.', diag: 'scatter' },
+          { name: 'Chili Oil', what: 'a winning giant bursts into a &times;5&ndash;&times;50 oil droplet; at the end of the chain all droplets ADD together and multiply the whole chain.', diag: 'mult' },
+          { name: 'Golden Bao', what: 'a golden wild that joins every count and never bursts &mdash; it only grows. The chase image of the game.', diag: 'wild' },
+          { name: 'All-You-Can-Eat &mdash; the bonus', what: 'free spins where the table is never cleared: leftovers grow at the start of EVERY spin and oil multipliers go sticky. Buy it from the green button.', diag: 'respin' },
+        ],
+        maths: [['Volatility', 'Very high'], ['Max win', '20,000&times;'], ['RTP target', '96.5%'], ['Bonus HR', '~1 in 210'], ['Buys', '100&times; / 250&times; / 400&times;']],
+        clip: 'A quiet board pops one small win &mdash; the steam rolls up and the survivors visibly SWELL. Two tumbles later the table is wall-to-wall giants, three of them burst at once into &times;10, &times;25 and &times;50 oil, and the chain total gets slammed &times;85 in one hit. No sound needed: you watched the board physically inflate and then detonate.',
+        demo: 'Playable: the burst &rarr; steam &rarr; swell beat, the of-a-kind counter, giants popping into oil droplets that fly to the counter and slam the total, and the full All-You-Can-Eat bonus from the buy menu (never-clearing table, sticky oils, Banquet adds the Golden Bao). Placeholder art, illustrative win sizes.',
       },
     },
   };
@@ -465,6 +691,11 @@
   let skCols = [];  // reel columns (terrain concepts)
   let lifts = [];   // per-column vertical offset, 0 = highest top
   let currentReward = null;
+  let bombs = {};   // bomb concept: cell index -> { type, fuse }
+  let coinsMap = {};// bomb concept: cell index -> coin value
+  let giants = {};  // bao concept: anchor cell index -> true (2x2 giant)
+  let goldenCell = -1; // bao concept: golden bao anchor (-1 = none)
+  let oils = [];    // bao concept: collected oil multipliers this chain
 
   /* the pod: label, bet multiplier (-1 = bonus), weight. Collected value = pod × Speed. */
   const REWARDS = [
@@ -504,12 +735,67 @@
     rider.style.top = (f.top - s.top - rider.offsetHeight) + 'px';
   }
 
+  /* ---------------- effect helpers ---------------- */
+  function callout(text, color) {
+    const el = $('callout');
+    el.textContent = text;
+    el.style.color = color || '';
+    el.style.textShadow = color ? ('0 .18cqw 0 rgba(0,0,0,.6), 0 0 2.6cqw ' + color) : '';
+    el.classList.remove('show'); void el.offsetWidth; el.classList.add('show');
+  }
+  function popAtRider(text) {
+    const rider = $('rider');
+    const pop = document.createElement('div');
+    pop.className = 'fxpop';
+    pop.textContent = text;
+    pop.style.left = (rider.offsetLeft + rider.offsetWidth / 2 - 10) + 'px';
+    pop.style.top = (rider.offsetTop - 8) + 'px';
+    $('stage').appendChild(pop);
+    pop.addEventListener('animationend', () => pop.remove());
+  }
+  function dustAt(colIdx) {
+    const s = $('stage').getBoundingClientRect();
+    const r = skCols[colIdx].getBoundingClientRect();
+    const d = document.createElement('div');
+    d.className = 'dust';
+    d.style.left = (r.left - s.left + r.width / 2 - s.width * 0.03) + 'px';
+    d.style.top = (r.bottom - s.top - 10) + 'px';
+    $('stage').appendChild(d);
+    d.addEventListener('animationend', () => d.remove());
+  }
+  function shakeFrame() {
+    const f = $('frame');
+    f.classList.remove('shake'); void f.offsetWidth; f.classList.add('shake');
+    setTimeout(() => f.classList.remove('shake'), 360);
+  }
+  function wedgeAtRider() {
+    const rider = $('rider');
+    const w = document.createElement('div');
+    w.className = 'wedge';
+    w.style.left = rider.offsetLeft + 'px';
+    w.style.top = (rider.offsetTop + rider.offsetHeight - 6) + 'px';
+    $('stage').appendChild(w);
+    setTimeout(() => w.remove(), 800);
+    return w;
+  }
+  function renderHud(maxLives, lives, dist, speed) {
+    const helms = $('hudHelms');
+    helms.innerHTML = '';
+    for (let i = 0; i < maxLives; i++) {
+      const h = document.createElement('span');
+      h.className = 'helm' + (i < lives ? '' : ' lost');
+      helms.appendChild(h);
+    }
+    $('hudDist').textContent = dist;
+    $('hudSpeed').textContent = speed + '×';
+  }
+
   const fmt = (v) => '$' + (Math.floor(v * 100) / 100).toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
   const money = (el, v) => { el.textContent = fmt(v); };
 
   /* ---------------- board ---------------- */
   const SHAPES = 5;
-  function randSym(c) { return Math.random() < 0.03 && !c.empty ? -1 : Math.floor(Math.random() * SHAPES); }
+  function randSym(c) { return !c.noWild && Math.random() < 0.03 && !c.empty ? -1 : Math.floor(Math.random() * SHAPES); }
 
   function cellContent(c, s) {
     if (s === -1) return '<div class="wildTile">WILD</div>';
@@ -529,6 +815,7 @@
     $('stage').classList.toggle('skateStage', skate);
     board.innerHTML = '';
     cells = []; syms = []; skCols = []; lifts = [];
+    bombs = {}; coinsMap = {}; giants = {}; goldenCell = -1; oils = [];
     if (skate) {
       // heights move in FULL symbol steps (cell + gap) so symbols across the
       // stagger physically align — the terrain builds real paylines
@@ -574,18 +861,20 @@
      wall)  3) the rider runs — flat/drop advances, drops build SPEED, Kicker
      or Slam can beat a wall, Send It can fire at the final gap  4) finish
      collects pod × Speed; fail pays nothing (lines below pay on their own). */
-  async function playSkateRun(c, betV) {
+  async function playSkateRun(c, betV, opts) {
+    opts = opts || {};
     const spd = turbo ? 0.55 : 1;
     const ledges = skCols.map((col) => col.firstElementChild);
     const speedTag = $('speedTag');
     speedTag.textContent = 'SPEED 1×';
+    $('rwrap').className = 'rwrap';
 
     // 1. STAKES LOCK — this spin's pod is decided and shown before anything moves
     setRewardChip(pickReward(), true);
     if (!reduced) await wait(480 * spd);
 
-    // 2. terrain lands (occasional clean downhill so the demo shows full runs)
-    if (Math.random() < 0.22) {
+    // 2. terrain lands (guaranteed connect for the Perfect Line buy)
+    if (opts.forceConnect || Math.random() < 0.22) {
       let v = 0; // start high (low lift), descend rightward
       lifts = lifts.map(() => { const cur = v; v = Math.min(2, v + Math.floor(Math.random() * 2)); return cur; });
     } else {
@@ -600,6 +889,7 @@
       });
     });
     if (!reduced) await wait(620 * spd);
+    if (lifts.every((l) => l === lifts[0])) callout('PERFECT LINE!');
 
     // path preview: green rideable edges up to the first wall, wall glows red
     let px = 0;
@@ -612,22 +902,32 @@
     // 3. the run: flat or ANY drop advances (drops add SPEED); uphill blocks
     //    unless KICKER (launch up to +2) or SLAM (wall crashes down on arrival)
     let x = 0, speed = 1, kickerUsed = false, slamUsed = false, sendIt = false;
+    const rw = $('rwrap');
     ledges[0].classList.replace('ok', 'lit');
     while (x < c.cols - 1) {
       const cur = lifts[x], next = lifts[x + 1];
       if (next >= cur) {
-        speed = Math.min(10, speed + (next - cur));
+        if (next > cur) {
+          speed = Math.min(10, speed + (next - cur));
+          popAtRider('+' + (next - cur) + '× SPEED');
+          if (next - cur >= 2) { rw.classList.add('hop'); setTimeout(() => rw.classList.remove('hop'), 400); }
+        }
       } else if (!kickerUsed && cur - next <= 2 && Math.random() < 0.4) {
         kickerUsed = true;
-        toast('KICKER! Launched over the wall');
+        wedgeAtRider();
+        callout('KICKER!', '#fb923c');
+        rw.classList.add('hop'); setTimeout(() => rw.classList.remove('hop'), 400);
       } else if (!slamUsed && Math.random() < 0.35) {
         slamUsed = true;
         if (!reduced) await wait(380 * spd); // the stall — held beat at the wall
-        toast('SLAM! The wall crashes down');
+        const colEl = skCols[x + 1];
+        colEl.classList.add('slamming'); shakeFrame(); dustAt(x + 1);
+        callout('SLAM!', '#f87171');
         lifts[x + 1] = Math.min(2, cur + Math.floor(Math.random() * 2));
-        skCols[x + 1].style.setProperty('--lift', lifts[x + 1]);
+        colEl.style.setProperty('--lift', lifts[x + 1]);
         ledges[x + 1].classList.remove('wall');
-        if (!reduced) await wait(500 * spd);
+        setTimeout(() => colEl.classList.remove('slamming'), 400);
+        if (!reduced) await wait(520 * spd);
         continue; // re-check the step against the new terrain
       } else if (x === c.cols - 2 && Math.random() < 0.3) {
         sendIt = true; break;
@@ -642,14 +942,16 @@
 
     let finished = x === c.cols - 1;
     if (sendIt) {
-      toast('SEND IT…');
+      callout('SEND IT!');
+      rw.classList.add('hopBig');
       if (!reduced) await wait(650 * spd);
+      rw.classList.remove('hopBig');
       if (Math.random() < 0.3) {
         finished = true; x = c.cols - 1;
         ledges[x].classList.remove('wall'); ledges[x].classList.add('lit');
         placeRider(x);
-        toast('LANDED IT!');
-        if (!reduced) await wait(320 * spd);
+        callout('LANDED IT!', '#4ade80');
+        if (!reduced) await wait(420 * spd);
       }
     }
 
@@ -663,16 +965,25 @@
       const mult = currentReward[1];
       if (mult > 0) {
         total += betV * mult * speed; // pod × Speed — drops are money
-        if (speed > 1) toast(currentReward[0] + ' pod × SPEED ' + speed + '×');
+        callout(currentReward[0].replace('PIZZA ', '') + ' POD × ' + speed + ' SPEED = ' + (mult * speed) + '×');
+        if (!reduced) await wait(400 * spd);
       } else {
-        toast('DOWNHILL JAM at Speed ' + speed + '× — the bonus mountain starts sticky at ' + speed + '× in the real game');
+        callout('BONUS!');
+        if (!reduced) await wait(900 * spd);
+        total += await playBonusDemo(c, betV, { lives: 3, speed: speed });
       }
-      if (total > 0) await countUp($('winVal'), 0, total, 520 * spd);
+      if (mult > 0) await countUp($('winVal'), 0, total, 520 * spd);
     } else {
-      const rd = $('rider');
-      rd.classList.add('bail');
-      toast(sendIt ? 'FULL RAGDOLL — he did not land it' : 'Bailed one wall short — line pays only');
-      setTimeout(() => rd.classList.remove('bail'), 700);
+      if (sendIt) {
+        rw.classList.add('wipe');
+        callout('WIPEOUT!', '#ef4444');
+        setTimeout(() => { rw.className = 'rwrap'; }, 900);
+      } else {
+        const rd = $('rider');
+        rd.classList.add('bail');
+        toast('Bailed one wall short — line pays only');
+        setTimeout(() => rd.classList.remove('bail'), 700);
+      }
     }
 
     // TERRAIN PAYLINES: symbols pay where they PHYSICALLY line up across the
@@ -699,6 +1010,494 @@
     }
     setTimeout(() => ledges.forEach((l) => l.classList.remove('lit', 'ok', 'wall')), 900 * spd);
     return total;
+  }
+
+  /* ---------------- DOWNHILL JAM — the bonus, playable ----------------
+     One continuous mountain. No spin counter: LIVES instead. Each wave
+     lands the next stretch of terrain; the rider goes as far as it lets
+     him. Speed is STICKY for the whole bonus; finishing a stretch collects
+     a pod × Speed; checkpoints pay on distance; a bail costs a life. */
+  const BONUS_PODS = [['5×', 5], ['10×', 10], ['15×', 15], ['25×', 25]];
+  const MILESTONES = { 10: 25, 18: 75, 26: 200 };
+  async function playBonusDemo(c, betV, opts) {
+    const spd = turbo ? 0.5 : 0.72; // the bonus keeps its own quick pace
+    const frame = $('frame');
+    let lives = opts.lives, speed = Math.max(1, opts.speed || 1), dist = 0, total = 0, wave = 0;
+    const paid = new Set();
+    frame.classList.add('bonusMode');
+    $('plate').textContent = 'DOWNHILL JAM';
+    $('bonusHud').hidden = false;
+    renderHud(opts.lives, lives, dist, speed);
+    callout('DOWNHILL JAM!');
+    if (!reduced) await wait(1000);
+    while (lives > 0 && wave < 6) {
+      wave++;
+      // next stretch of the mountain — biased downhill so runs mostly flow
+      let v = Math.floor(Math.random() * 2);
+      lifts = lifts.map((_, i) => {
+        if (i > 0) v = Math.max(0, Math.min(2, v + [1, 0, 0, 1, -1][Math.floor(Math.random() * 5)]));
+        return v;
+      });
+      skCols.forEach((col, x) => {
+        col.style.setProperty('--lift', lifts[x]);
+        [...col.children].forEach((el, i) => {
+          if (i === 0) { el.classList.remove('lit', 'ok', 'wall'); return; }
+          el.classList.remove('win');
+          el.innerHTML = cellContent(c, randSym(c));
+        });
+      });
+      const rw = $('rwrap');
+      rw.className = 'rwrap';
+      const ledges = skCols.map((col) => col.firstElementChild);
+      if (!reduced) await wait(600 * spd);
+      placeRider(0);
+      if (!reduced) await wait(280 * spd);
+      let x = 0, slamUsed = false, kickerUsed = false, bailed = false;
+      ledges[0].classList.add('lit');
+      while (x < c.cols - 1) {
+        const cur = lifts[x], next = lifts[x + 1];
+        if (next >= cur) {
+          if (next > cur) {
+            speed = Math.min(20, speed + (next - cur));
+            popAtRider('+' + (next - cur) + '× SPEED');
+          }
+        } else if (!kickerUsed && cur - next <= 2 && Math.random() < 0.45) {
+          kickerUsed = true;
+          wedgeAtRider();
+          callout('KICKER!', '#fb923c');
+          rw.classList.add('hop'); setTimeout(() => rw.classList.remove('hop'), 400);
+        } else if (!slamUsed && Math.random() < 0.45) {
+          slamUsed = true;
+          if (!reduced) await wait(340 * spd);
+          const colEl = skCols[x + 1];
+          colEl.classList.add('slamming'); shakeFrame(); dustAt(x + 1);
+          callout('SLAM!', '#f87171');
+          lifts[x + 1] = Math.min(2, cur + Math.floor(Math.random() * 2));
+          colEl.style.setProperty('--lift', lifts[x + 1]);
+          setTimeout(() => colEl.classList.remove('slamming'), 400);
+          if (!reduced) await wait(480 * spd);
+          continue;
+        } else { bailed = true; break; }
+        x++;
+        dist++;
+        ledges[x].classList.add('lit');
+        renderHud(opts.lives, lives, dist, speed);
+        placeRider(x);
+        for (const m in MILESTONES) {
+          if (dist >= +m && !paid.has(m)) {
+            paid.add(m);
+            const pay = MILESTONES[m] * betV;
+            callout('CHECKPOINT! +' + MILESTONES[m] + '×');
+            total += pay;
+            await countUp($('winVal'), total - pay, total, 420 * spd);
+          }
+        }
+        if (!reduced) await wait(260 * spd);
+      }
+      if (bailed) {
+        lives--;
+        renderHud(opts.lives, lives, dist, speed);
+        rw.classList.add('wipe');
+        callout(lives > 0 ? 'BAIL! ' + lives + (lives === 1 ? ' LIFE LEFT' : ' LIVES LEFT') : 'OUT OF LIVES', '#ef4444');
+        if (!reduced) await wait(900 * spd);
+        rw.className = 'rwrap';
+      } else {
+        // stretch complete: collect a pod × sticky Speed; the mountain rolls on
+        const pod = BONUS_PODS[Math.floor(Math.random() * BONUS_PODS.length)];
+        const win = pod[1] * speed * betV;
+        callout(pod[0] + ' × ' + speed + ' SPEED = ' + (pod[1] * speed) + '×');
+        total += win;
+        await countUp($('winVal'), total - win, total, 520 * spd);
+        if (!reduced) await wait(320 * spd);
+      }
+    }
+    callout('BONUS OVER — ' + fmt(total), '#fbbf24');
+    if (!reduced) await wait(1300);
+    $('bonusHud').hidden = true;
+    frame.classList.remove('bonusMode');
+    $('plate').textContent = CONCEPTS[current].name;
+    $('rwrap').className = 'rwrap';
+    return total;
+  }
+
+  /* ---------------- SHORT FUSE — bomb engine ---------------- */
+  function dropIn(i, c) {
+    if (reduced) return;
+    cells[i].classList.add('drop');
+    cells[i].style.setProperty('--d', String(Math.floor(i / c.cols)));
+    setTimeout(() => cells[i].classList.remove('drop'), 900);
+  }
+  function refillCell(i, c) {
+    delete bombs[i]; delete coinsMap[i];
+    syms[i] = Math.floor(Math.random() * SHAPES);
+    cells[i].innerHTML = cellContent(c, syms[i]);
+    dropIn(i, c);
+  }
+  function seedBomb(c, opts) {
+    opts = opts || {};
+    const cand = syms.map((s, i) => i).filter((i) => syms[i] >= 0 && !bombs[i] && !coinsMap[i]);
+    if (!cand.length) return;
+    const i = cand[Math.floor(Math.random() * cand.length)];
+    const roll = Math.random();
+    const type = opts.forceCollect ? 'collect' : roll < 0.4 ? 'cross' : roll < 0.8 ? 'big' : 'collect';
+    bombs[i] = { type, fuse: opts.shortFuse ? 1 : 2 + Math.floor(Math.random() * 2) };
+    cells[i].innerHTML = '<div class="bombTile ' + type + '"><span class="fuseN">' + bombs[i].fuse + '</span></div>';
+    dropIn(i, c);
+  }
+  function seedCoin(c) {
+    const cand = syms.map((s, i) => i).filter((i) => syms[i] >= 0 && !bombs[i] && !coinsMap[i]);
+    if (!cand.length) return;
+    const i = cand[Math.floor(Math.random() * cand.length)];
+    coinsMap[i] = [1, 2, 2, 5, 5, 10][Math.floor(Math.random() * 6)];
+    cells[i].innerHTML = '<div class="coinTile">' + coinsMap[i] + '×</div>';
+    dropIn(i, c);
+  }
+  function dustAtCell(i) {
+    const s = $('stage').getBoundingClientRect();
+    const r = cells[i].getBoundingClientRect();
+    const d = document.createElement('div');
+    d.className = 'dust';
+    d.style.left = (r.left - s.left + r.width / 2 - s.width * 0.03) + 'px';
+    d.style.top = (r.top - s.top + r.height / 2) + 'px';
+    $('stage').appendChild(d);
+    d.addEventListener('animationend', () => d.remove());
+  }
+  function blastZone(i, type, c) {
+    const r = Math.floor(i / c.cols), col = i % c.cols, out = [];
+    if (type === 'cross') {
+      for (let x = 0; x < c.cols; x++) out.push(r * c.cols + x);
+      for (let y = 0; y < c.rows; y++) out.push(y * c.cols + col);
+    } else {
+      for (let dy = -1; dy <= 1; dy++) for (let dx = -1; dx <= 1; dx++) {
+        const rr = r + dy, cc = col + dx;
+        if (rr >= 0 && rr < c.rows && cc >= 0 && cc < c.cols) out.push(rr * c.cols + cc);
+      }
+    }
+    return [...new Set(out)];
+  }
+  async function detonate(start, c, betV, spd, mult) {
+    const queue = [start];
+    let pay = 0, firstBoom = true;
+    while (queue.length) {
+      const i = queue.shift();
+      const b = bombs[i];
+      if (!b) continue;
+      delete bombs[i];
+      if (b.type === 'collect') {
+        callout('COLLECTOR!', '#fbbf24');
+        shakeFrame(); dustAtCell(i);
+        const coinCells = Object.keys(coinsMap).map(Number);
+        coinCells.forEach((ci) => cells[ci].classList.add('win'));
+        if (!reduced) await wait(560 * spd);
+        let sum = 0;
+        coinCells.forEach((ci) => { sum += coinsMap[ci]; cells[ci].classList.remove('win'); refillCell(ci, c); });
+        refillCell(i, c);
+        if (sum > 0) { pay += sum * betV * mult; callout('COLLECTED ' + (sum * mult) + '×!', '#fbbf24'); }
+      } else {
+        callout(firstBoom ? 'BOOM!' : 'CHAIN REACTION!', firstBoom ? '#fb923c' : '#f87171');
+        firstBoom = false;
+        shakeFrame(); dustAtCell(i);
+        const zone = blastZone(i, b.type, c);
+        zone.forEach((z) => cells[z].classList.add('blast'));
+        if (!reduced) await wait(480 * spd);
+        let n = 0;
+        zone.forEach((z) => {
+          cells[z].classList.remove('blast');
+          if (z !== i && bombs[z]) { queue.push(z); return; }
+          if (coinsMap[z]) pay += coinsMap[z] * betV * mult;
+          n++;
+          refillCell(z, c);
+        });
+        pay += n * 0.25 * betV * mult * (0.7 + Math.random() * 0.6);
+      }
+      if (!reduced) await wait(340 * spd);
+    }
+    return Math.round(pay * 100) / 100;
+  }
+  async function tickFuses(c, betV, spd, mult) {
+    const due = [];
+    for (const k in bombs) {
+      const i = +k;
+      bombs[i].fuse--;
+      const el = cells[i].querySelector('.fuseN');
+      if (el) { el.textContent = Math.max(0, bombs[i].fuse); el.classList.remove('tick'); void el.offsetWidth; el.classList.add('tick'); }
+      if (bombs[i].fuse <= 0) due.push(i);
+    }
+    if (!due.length) return 0;
+    if (!reduced) await wait(500 * spd);
+    let pay = 0;
+    for (const i of due) if (bombs[i]) pay += await detonate(i, c, betV, spd, mult);
+    return pay;
+  }
+  async function bombTumble(c, betV, spd) {
+    // one cluster win among plain symbols; returns its pay (0 = chain died)
+    const winners = pickCluster(c).filter((i) => syms[i] >= 0 && !bombs[i] && !coinsMap[i]);
+    if (winners.length < 4) return 0;
+    const winSym = Math.floor(Math.random() * SHAPES);
+    winners.forEach((i) => { syms[i] = winSym; cells[i].innerHTML = cellContent(c, winSym); cells[i].classList.add('win'); });
+    if (!reduced) await wait(560 * spd);
+    winners.forEach((i) => { cells[i].classList.remove('win'); cells[i].classList.add('pop'); });
+    if (!reduced) await wait(300 * spd);
+    winners.forEach((i) => { cells[i].classList.remove('pop'); refillCell(i, c); });
+    return Math.round(betV * winners.length * (0.25 + Math.random() * 0.6) * 100) / 100;
+  }
+  async function playBombRound(c, betV, opts) {
+    opts = opts || {};
+    const spd = turbo ? 0.55 : 1;
+    const mult = opts.blastMult || 1;
+    let total = 0;
+    seedBomb(c, opts); seedBomb(c, opts);
+    if (opts.mega) seedBomb(c, { forceCollect: true, shortFuse: opts.shortFuse });
+    const nCoins = 2 + Math.floor(Math.random() * 2);
+    for (let k = 0; k < nCoins; k++) seedCoin(c);
+    if (!reduced) await wait(560 * spd);
+    let wave = 0;
+    while (wave < 4 && Object.keys(bombs).length) {
+      wave++;
+      if (Math.random() >= (wave === 1 ? 0.82 : 0.55)) break; // chain died
+      const w = await bombTumble(c, betV, spd);
+      if (w === 0) break;
+      total += w;
+      await countUp($('winVal'), total - w, total, 360 * spd);
+      const boomPay = await tickFuses(c, betV, spd, mult); // every tumble burns the fuses
+      if (boomPay > 0) { total += boomPay; await countUp($('winVal'), total - boomPay, total, 480 * spd); }
+    }
+    const left = Object.keys(bombs).map(Number);
+    if (left.length) {
+      left.forEach((i) => { const t = cells[i].querySelector('.bombTile'); if (t) t.classList.add('fizzle'); });
+      callout('FIZZLED…', '#94a3b8');
+      toast('The chain died before the fuse — bombs fizzle out');
+      if (!reduced) await wait(850 * spd);
+      left.forEach((i) => refillCell(i, c));
+    }
+    Object.keys(coinsMap).map(Number).forEach((i) => refillCell(i, c));
+    return Math.round(total * 100) / 100;
+  }
+  async function playBombBonus(c, betV, opts) {
+    opts = opts || {};
+    const spd = turbo ? 0.5 : 0.72;
+    let total = 0, blastMult = 1;
+    $('frame').classList.add('bonusMode');
+    $('plate').textContent = 'DEMOLITION DAY';
+    callout('DEMOLITION DAY!');
+    if (!reduced) await wait(1000);
+    const SPINS = 4;
+    for (let s = 1; s <= SPINS; s++) {
+      toast('Free spin ' + s + ' of ' + SPINS + ' — blast bonus ×' + blastMult + '; bombs stay between spins');
+      seedBomb(c, opts.mega && s === 1 ? { forceCollect: true } : {});
+      if (s === 1) seedBomb(c, {});
+      for (let k = 0; k < 2 + (opts.mega ? 2 : 0); k++) seedCoin(c);
+      if (!reduced) await wait(500 * spd);
+      const w = await bombTumble(c, betV, spd);
+      if (w > 0) { total += w; await countUp($('winVal'), total - w, total, 340 * spd); }
+      // in the bonus, fuses burn once every free spin — bombs persist (one book)
+      const before = Object.keys(bombs).length;
+      const boomPay = await tickFuses(c, betV, spd, blastMult);
+      const boomed = before - Object.keys(bombs).length;
+      if (boomed > 0) {
+        blastMult += boomed;
+        toast('Every blast makes the next bigger — blast bonus now ×' + blastMult);
+      }
+      if (boomPay > 0) { total += boomPay; await countUp($('winVal'), total - boomPay, total, 460 * spd); }
+    }
+    Object.keys(bombs).map(Number).forEach((i) => refillCell(i, c));
+    Object.keys(coinsMap).map(Number).forEach((i) => refillCell(i, c));
+    callout('BONUS OVER — ' + fmt(total), '#fbbf24');
+    if (!reduced) await wait(1300);
+    $('frame').classList.remove('bonusMode');
+    $('plate').textContent = CONCEPTS[current].name;
+    return Math.round(total * 100) / 100;
+  }
+
+  /* ---------------- BAO OUT — steam & swell engine ---------------- */
+  function coverCells(i, c) { return [i, i + 1, i + c.cols, i + c.cols + 1]; }
+  function canSwell(i, c) {
+    const r = Math.floor(i / c.cols), col = i % c.cols;
+    if (r >= c.rows - 1 || col >= c.cols - 1) return false;
+    if (giants[i] || goldenCell === i || syms[i] < 0) return false;
+    return coverCells(i, c).slice(1).every((z) => syms[z] >= 0 && !giants[z] && goldenCell !== z);
+  }
+  function swellAt(i, c, golden) {
+    coverCells(i, c).slice(1).forEach((z) => { syms[z] = -3; cells[z].classList.add('covered'); cells[z].innerHTML = ''; });
+    if (golden) {
+      goldenCell = i; syms[i] = -4;
+      cells[i].innerHTML = '<div class="goldGiant">BAO</div>';
+    } else {
+      giants[i] = true;
+      cells[i].innerHTML = cellContent(c, syms[i]);
+      const g = cells[i].querySelector('.gem');
+      if (g) g.classList.add('g2');
+    }
+  }
+  function unswell(i, c) {
+    delete giants[i];
+    coverCells(i, c).forEach((z) => {
+      cells[z].classList.remove('covered');
+      syms[z] = Math.floor(Math.random() * SHAPES);
+      cells[z].innerHTML = cellContent(c, syms[z]);
+      dropIn(z, c);
+    });
+  }
+  function steamWave() {
+    const w = document.createElement('div');
+    w.className = 'steamWave';
+    $('frame').appendChild(w);
+    w.addEventListener('animationend', () => w.remove());
+  }
+  function swellSome(c, max) {
+    let n = 0;
+    const cand = syms.map((s, i) => i).filter((i) => canSwell(i, c)).sort(() => Math.random() - 0.5);
+    for (const i of cand) { if (n >= max) break; if (canSwell(i, c)) { swellAt(i, c, false); n++; } }
+    return n;
+  }
+  async function playBaoRound(c, betV, opts) {
+    opts = opts || {};
+    const spd = turbo ? 0.55 : 1;
+    let total = opts.carry || 0;
+    const oilChips = [];
+    if (!opts.keepBoard) {
+      giants = {}; goldenCell = -1; oils = [];
+      for (let i = 0; i < c.cols * c.rows; i++) {
+        cells[i].classList.remove('covered');
+        syms[i] = Math.floor(Math.random() * SHAPES);
+        cells[i].innerHTML = cellContent(c, syms[i]);
+        dropIn(i, c);
+      }
+      if (!reduced) await wait(620 * spd);
+    }
+    let chain = 0;
+    while (chain < (opts.chains || 3)) {
+      chain++;
+      const counts = {};
+      syms.forEach((s, i) => { if (s >= 0) { counts[s] = counts[s] || { idxs: [], n: 0 }; counts[s].idxs.push(i); counts[s].n += giants[i] ? 4 : 1; } });
+      const best = Object.entries(counts).sort((a, b) => b[1].n - a[1].n)[0];
+      if (!best) break;
+      if (goldenCell >= 0) best[1].n += 4; // the golden bao joins every count
+      if (best[1].n < 8 && chain === 1 && !opts.keepBoard) {
+        const others = syms.map((s, i) => i).filter((i) => syms[i] >= 0 && syms[i] !== +best[0] && !giants[i]);
+        while (best[1].n < 8 && others.length) {
+          const i = others.splice(Math.floor(Math.random() * others.length), 1)[0];
+          syms[i] = +best[0];
+          cells[i].innerHTML = cellContent(c, syms[i]);
+          best[1].idxs.push(i); best[1].n++;
+        }
+      }
+      if (best[1].n < 8) break;
+      const pill = $('countPill');
+      pill.textContent = best[1].n + ' OF A KIND — PAYS ANYWHERE';
+      pill.classList.add('show');
+      best[1].idxs.forEach((i) => cells[i].classList.add('win'));
+      if (goldenCell >= 0) cells[goldenCell].classList.add('win');
+      if (!reduced) await wait(800 * spd);
+      pill.classList.remove('show');
+      // winning giants burst into chili-oil multipliers
+      best[1].idxs.forEach((i) => {
+        if (giants[i]) {
+          const v = [5, 10, 25, 50][Math.floor(Math.random() * (Math.random() < 0.25 ? 4 : 3))];
+          oils.push(v);
+          const s = $('stage').getBoundingClientRect();
+          const r = cells[i].getBoundingClientRect();
+          const o = document.createElement('div');
+          o.className = 'oilChip';
+          o.textContent = '×' + v;
+          o.style.left = (r.left - s.left) + 'px';
+          o.style.top = (r.top - s.top) + 'px';
+          $('stage').appendChild(o);
+          oilChips.push(o);
+        }
+      });
+      const w = Math.round(betV * best[1].n * (0.2 + Math.random() * 0.4) * 100) / 100;
+      best[1].idxs.forEach((i) => {
+        cells[i].classList.remove('win');
+        if (giants[i]) unswell(i, c);
+        else cells[i].classList.add('pop');
+      });
+      if (goldenCell >= 0) cells[goldenCell].classList.remove('win');
+      if (!reduced) await wait(320 * spd);
+      best[1].idxs.forEach((i) => {
+        if (syms[i] >= 0 && cells[i].classList.contains('pop')) {
+          cells[i].classList.remove('pop');
+          syms[i] = Math.floor(Math.random() * SHAPES);
+          cells[i].innerHTML = cellContent(c, syms[i]);
+          dropIn(i, c);
+        }
+      });
+      total += w;
+      await countUp($('winVal'), total - w, total, 380 * spd);
+      // STEAM & SWELL — winners burst, survivors GROW
+      steamWave();
+      if (!reduced) await wait(460 * spd);
+      const grew = swellSome(c, opts.growAll ? 4 : 2);
+      if (grew) toast('Steam wave — ' + grew + ' survivor' + (grew > 1 ? 's' : '') + ' swell into giants (a giant counts as 4)');
+      if (!reduced) await wait(420 * spd);
+      if (chain > 1 && Math.random() < 0.35) break;
+    }
+    // chain over: the oils slam the chain total
+    const roundWin = total - (opts.carry || 0);
+    if (oils.length && roundWin > 0) {
+      const om = oils.reduce((a, b) => a + b, 0);
+      oilChips.forEach((o) => { o.style.left = '47%'; o.style.top = '88%'; o.style.transform = 'scale(.4)'; });
+      if (!reduced) await wait(560 * spd);
+      oilChips.forEach((o) => o.remove());
+      callout('CHILI OIL ×' + om + '!', '#fbbf24');
+      shakeFrame();
+      const nt = (opts.carry || 0) + Math.round(roundWin * om * 100) / 100;
+      await countUp($('winVal'), total, nt, 800 * spd);
+      total = nt;
+      if (roundWin * om >= betV * 100) callout('BAO OUT!', '#ffd93d');
+    } else oilChips.forEach((o) => o.remove());
+    if (!opts.stickyOils) oils = [];
+    return Math.round(total * 100) / 100;
+  }
+  async function playBaoBonus(c, betV, opts) {
+    opts = opts || {};
+    const spd = turbo ? 0.5 : 0.72;
+    let total = 0;
+    $('frame').classList.add('bonusMode');
+    $('plate').textContent = 'ALL-YOU-CAN-EAT';
+    callout('ALL-YOU-CAN-EAT SPINS!');
+    giants = {}; goldenCell = -1; oils = [];
+    for (let i = 0; i < c.cols * c.rows; i++) {
+      cells[i].classList.remove('covered');
+      syms[i] = Math.floor(Math.random() * SHAPES);
+      cells[i].innerHTML = cellContent(c, syms[i]);
+    }
+    if (opts.golden) {
+      const cand = syms.map((s, i) => i).filter((i) => canSwell(i, c));
+      if (cand.length) swellAt(cand[Math.floor(Math.random() * cand.length)], c, true);
+    }
+    if (opts.preSwell) swellSome(c, 3);
+    if (!reduced) await wait(1000);
+    const SPINS = 4;
+    for (let s = 1; s <= SPINS; s++) {
+      const oilSum = oils.reduce((a, b) => a + b, 0);
+      toast('Free spin ' + s + ' of ' + SPINS + ' — the table never clears' + (oilSum ? '; sticky oil ×' + oilSum : ''));
+      steamWave();
+      if (!reduced) await wait(420 * spd);
+      swellSome(c, 2); // everything left grows at the start of every spin
+      if (!reduced) await wait(420 * spd);
+      total = await playBaoRound(c, betV, { keepBoard: true, stickyOils: true, growAll: true, chains: 2, carry: total });
+    }
+    callout('BONUS OVER — ' + fmt(total), '#fbbf24');
+    if (!reduced) await wait(1300);
+    $('frame').classList.remove('bonusMode');
+    $('plate').textContent = CONCEPTS[current].name;
+    return total;
+  }
+
+  /* ---------------- round dispatchers ---------------- */
+  function runBase(c, betV, opts) {
+    if (c.kind === 'skate') return playSkateRun(c, betV, opts);
+    if (c.kind === 'bomb') return playBombRound(c, betV, opts);
+    if (c.kind === 'bao') return playBaoRound(c, betV, opts);
+    if (c.kind === 'scatter') return playScatterRound(c, betV);
+    return playClusterRound(c, betV);
+  }
+  function runBonus(c, betV, opts) {
+    if (c.kind === 'skate') return playBonusDemo(c, betV, { lives: opts.lives || 3, speed: opts.speed || 1 });
+    if (c.kind === 'bomb') return playBombBonus(c, betV, opts);
+    if (c.kind === 'bao') return playBaoBonus(c, betV, opts);
+    return playClusterRound(c, betV);
   }
 
   /* ---------------- fake cascade ---------------- */
@@ -775,9 +1574,79 @@
     });
   }
 
+  async function playClusterRound(c, betV) {
+    const spd = turbo ? 0.55 : 1;
+    let total = 0;
+    const chains = Math.random() < 0.35 ? 2 : 1;
+    for (let k = 0; k < chains; k++) {
+      const { win, size } = await playCascade(c, betV);
+      total += win;
+      meterPct = Math.min(100, meterPct + size * 5);
+      $('meterFill').style.height = meterPct + '%';
+      await countUp($('winVal'), total - win, total, 420 * spd);
+      if (!reduced) await wait(240 * spd);
+    }
+    return total;
+  }
+
+  /* pays-anywhere round: 7+ of a kind pays wherever the symbols sit, pops, refills */
+  async function playScatterRound(c, betV) {
+    const spd = turbo ? 0.55 : 1;
+    let total = 0;
+    for (let chain = 0; chain < 3; chain++) {
+      const counts = {};
+      syms.forEach((s, i) => { if (s >= 0) (counts[s] = counts[s] || []).push(i); });
+      let paying = Object.entries(counts).filter(([, arr]) => arr.length >= 7);
+      if (!paying.length && chain === 0 && Math.random() < 0.5) {
+        // demo pacing: top up the most common symbol so first spins show the read
+        const best = Object.entries(counts).sort((a, b) => b[1].length - a[1].length)[0];
+        if (best) {
+          const others = syms.map((s, i) => i).filter((i) => !best[1].includes(i));
+          while (best[1].length < 7 && others.length) {
+            const i = others.splice(Math.floor(Math.random() * others.length), 1)[0];
+            syms[i] = +best[0];
+            cells[i].innerHTML = cellContent(c, syms[i]);
+            best[1].push(i);
+          }
+          paying = [[best[0], best[1]]];
+        }
+      }
+      if (!paying.length) break;
+      for (const [, idxs] of paying) {
+        idxs.forEach((i) => cells[i].classList.add('win'));
+        const win = Math.round(betV * idxs.length * (0.4 + Math.random()) * 100) / 100;
+        if (!reduced) await wait(620 * spd);
+        idxs.forEach((i) => { cells[i].classList.remove('win'); cells[i].classList.add('pop'); });
+        if (!reduced) await wait(320 * spd);
+        idxs.forEach((i) => {
+          syms[i] = randSym(c);
+          cells[i].classList.remove('pop');
+          cells[i].innerHTML = cellContent(c, syms[i]);
+          if (!reduced) {
+            cells[i].classList.add('drop');
+            cells[i].style.setProperty('--d', String(Math.floor(i / c.cols)));
+            setTimeout(() => cells[i].classList.remove('drop'), 900 * spd);
+          }
+        });
+        total += win;
+        await countUp($('winVal'), total - win, total, 420 * spd);
+      }
+      if (Math.random() < 0.5) break;
+      if (!reduced) await wait(260 * spd);
+    }
+    return total;
+  }
+
+  function showFloatWin(total) {
+    if (total <= 0) return;
+    const fw = $('floatWin');
+    fw.textContent = 'WIN ' + fmt(total);
+    fw.classList.remove('show'); void fw.offsetWidth; fw.classList.add('show');
+  }
+
   async function spin() {
     const c = CONCEPTS[current];
-    if (spinning || c.empty) { if (c.empty) toast('This concept is coming soon.'); return; }
+    if (spinning || !$('buyMenu').hidden || c.empty) { if (c.empty && !spinning) toast('This concept is coming soon.'); return; }
     const betV = BETS[betIdx];
     if (betV > balance) { toast('Insufficient balance — the demo gate works too.'); return; }
     spinning = true;
@@ -785,30 +1654,10 @@
     balance -= betV;
     money($('balVal'), balance);
     money($('winVal'), 0);
-    const spd = turbo ? 0.55 : 1;
-
-    let total = 0;
-    if (c.kind === 'skate') {
-      total = await playSkateRun(c, betV);
-    } else {
-      const chains = Math.random() < 0.35 ? 2 : 1;
-      for (let k = 0; k < chains; k++) {
-        const { win, size } = await playCascade(c, betV);
-        total += win;
-        meterPct = Math.min(100, meterPct + size * 5);
-        $('meterFill').style.height = meterPct + '%';
-        await countUp($('winVal'), total - win, total, 420 * spd);
-        if (!reduced) await wait(240 * spd);
-      }
-    }
+    const total = await runBase(c, betV, {});
     balance += total;
     money($('balVal'), balance);
-    if (total > 0) {
-      const fw = $('floatWin');
-      fw.textContent = 'WIN ' + fmt(total);
-      fw.classList.remove('show'); void fw.offsetWidth; fw.classList.add('show');
-    }
-
+    showFloatWin(total);
     if (meterPct >= 100) {
       const m = document.querySelector('.meter');
       m.classList.add('full');
@@ -817,6 +1666,41 @@
     }
     spinning = false;
     $('spinBtn').disabled = false;
+  }
+
+  /* ---------------- bonus-buy menu ---------------- */
+  async function runBuy(buy) {
+    const c = CONCEPTS[current];
+    if (spinning) return;
+    const betV = BETS[betIdx];
+    const cost = buy.cost * betV;
+    if (cost > balance) { toast('Insufficient balance for this buy — lower the bet.'); return; }
+    $('buyMenu').hidden = true;
+    spinning = true;
+    $('spinBtn').disabled = true;
+    balance -= cost;
+    money($('balVal'), balance);
+    money($('winVal'), 0);
+    let total = 0;
+    if (buy.run === 'bonus') total = await runBonus(c, betV, buy.opts || {});
+    else total = await runBase(c, betV, buy.opts || {});
+    balance += total;
+    money($('balVal'), balance);
+    showFloatWin(total);
+    spinning = false;
+    $('spinBtn').disabled = false;
+  }
+  function renderBuyMenu(c) {
+    $('bmTitle').textContent = c.name + ' — BONUS BUY';
+    const cards = $('bmCards');
+    cards.innerHTML = '';
+    (c.buys || []).forEach((buy) => {
+      const b = document.createElement('button');
+      b.className = 'bmCard';
+      b.innerHTML = '<span class="cost">' + buy.cost + '×</span><span><div class="t">' + buy.name + '</div><div class="d">' + buy.desc + ' Costs ' + buy.cost + '× your bet.</div></span>';
+      b.onclick = () => runBuy(buy);
+      cards.appendChild(b);
+    });
   }
 
   /* ---------------- toast ---------------- */
@@ -865,9 +1749,40 @@
   requestAnimationFrame(tick);
 
   /* ---------------- brief render ---------------- */
+  /* tiny feature diagrams — abstract, themed via --dg */
+  function diagHTML(kind) {
+    switch (kind) {
+      case 'pod': return '<div class="bar" style="height:11px"></div><div class="bar" style="height:19px"></div><div class="bar" style="height:26px"></div><div class="chipD">25×</div>';
+      case 'speed': return '<div class="bar acc" style="height:34px"></div><div class="bar acc" style="height:22px"></div><div class="bar acc" style="height:11px"></div><div class="lbl">+1× / drop</div>';
+      case 'kicker': return '<div class="bar" style="height:12px"></div><div class="bar" style="height:31px"></div><div class="wedgeD" style="left:15px;bottom:9px"></div><div class="upArrow" style="left:31px;top:9px"></div>';
+      case 'slam': return '<div class="bar" style="height:14px"></div><div class="bar acc" style="height:36px"></div><div class="bar" style="height:12px"></div><div class="dnArrow" style="left:33px;top:4px"></div>';
+      case 'sendit': return '<div class="bar" style="height:17px"></div><div style="width:15px"></div><div class="bar" style="height:29px"></div><div class="dashArc" style="left:23px;top:11px"></div>';
+      case 'mountain': return '<div class="mountD"></div><div class="flagD" style="right:9px;bottom:11px"></div>';
+      case 'burst': return '<div class="tile" style="left:21px;top:13px"></div><div class="tile acc" style="left:39px;top:13px"></div><div class="tile acc" style="left:21px;top:31px"></div><div class="tile acc" style="left:39px;top:31px"></div><div class="ringD" style="left:15px;top:7px;width:46px;height:46px"></div>';
+      case 'mult': return '<div class="chipD">×2</div>';
+      case 'meter': return '<div class="bar" style="height:12px"></div><div class="bar" style="height:19px"></div><div class="meterD"><i></i></div>';
+      case 'wild': return '<div class="wildD">WILD</div>';
+      case 'scatter': return '<div class="dotD" style="left:14px;top:12px"></div><div class="dotD" style="left:45px;top:9px"></div><div class="dotD" style="left:29px;top:24px"></div><div class="dotD" style="left:55px;top:31px"></div><div class="dotD" style="left:18px;top:38px"></div>';
+      case 'upgrade': return '<div class="tile" style="left:11px;top:23px"></div><div class="upArrow" style="left:31px;top:26px;transform:rotate(90deg)"></div><div class="tile acc" style="left:49px;top:19px;width:20px;height:20px"></div>';
+      case 'collect': return '<div class="dotD" style="left:11px;top:31px;background:var(--gold)"></div><div class="dotD" style="left:22px;top:20px;background:var(--gold)"></div><div class="chipD" style="left:64%">Σ</div>';
+      case 'respin': return '<div class="spinD"></div>';
+      case 'fuse': return '<div class="dotD" style="left:22px;top:14px;width:24px;height:24px;background:#1a1a22;box-shadow:inset 0 0 0 2px var(--dg,#fb923c)"></div><div class="lbl">3&rarr;0</div>';
+      case 'cross': return '<div class="tile acc" style="left:31px;top:7px;width:12px;height:42px"></div><div class="tile acc" style="left:16px;top:22px;width:42px;height:12px"></div>';
+      case 'chain': return '<div class="dotD" style="left:13px;top:22px;width:15px;height:15px;background:#1a1a22;box-shadow:inset 0 0 0 2px var(--dg,#fb923c)"></div><div class="dotD" style="left:47px;top:22px;width:15px;height:15px;background:#1a1a22;box-shadow:inset 0 0 0 2px #f87171"></div><div class="dashArc" style="left:22px;top:11px"></div>';
+      case 'wall': return '<div class="bar" style="height:14px"></div><div class="bar acc" style="height:38px"></div><div class="xD" style="left:33px;top:2px">✕</div>';
+      default: return '<div class="tile" style="left:13px;top:12px"></div><div class="tile" style="left:31px;top:12px"></div><div class="tile" style="left:49px;top:12px"></div><div class="tile" style="left:13px;top:30px"></div><div class="tile acc" style="left:31px;top:30px"></div><div class="tile" style="left:49px;top:30px"></div>';
+    }
+  }
+
   function renderBrief(c) {
     const b = c.brief;
-    const feats = b.features.map(([t, d]) => `<div class="feat"><span class="chip"></span><span><b>${t}</b> &mdash; ${d}</span></div>`).join('');
+    const hasCards = b.features.some((f) => !Array.isArray(f) && f.diag);
+    const featItems = b.features.map((f) => {
+      const o = Array.isArray(f) ? { name: f[0], what: f[1] } : f;
+      if (o.diag) return `<div class="featCard"><div class="diag">${diagHTML(o.diag)}</div><div><div class="fname">${o.name}</div><div class="fdesc">${o.what}</div></div></div>`;
+      return `<div class="feat"><span class="chip"></span><span><b>${o.name}</b> &mdash; ${o.what}</span></div>`;
+    }).join('');
+    const feats = hasCards ? `<div class="featGrid">${featItems}</div>` : featItems;
     const stats = b.maths.map(([k, v]) => `<div class="stat"><div class="sk">${k}</div><div class="sv">${v}</div></div>`).join('');
     $('brief').innerHTML = `
       <h2>${c.name} <span class="tagline">${c.tabline}</span></h2>
@@ -896,7 +1811,13 @@
     f.style.setProperty('--c-title-glow', c.theme.titleGlow);
     f.style.setProperty('--c-meter-hi', c.theme.meterHi);
     f.style.setProperty('--c-meter-lo', c.theme.meterLo);
-    document.querySelector('.brief').style.setProperty('--c-title', c.theme.title);
+    const briefEl = document.querySelector('.brief');
+    briefEl.style.setProperty('--c-title', c.theme.title);
+    briefEl.style.setProperty('--dg', c.theme.title);
+    briefEl.style.setProperty('--dg-glow', c.theme.titleGlow);
+    $('buyMenu').hidden = true;
+    $('bonusHud').hidden = true;
+    $('frame').classList.remove('bonusMode');
     $('plate').textContent = c.name;
     $('badge').textContent = c.empty ? 'EMPTY SLOT' : (c.badgeText || 'SAMPLE CONCEPT');
     $('badge').classList.toggle('ghost', !!c.empty);
@@ -913,23 +1834,34 @@
     buildBoard(c);
     renderBrief(c);
     seedParts(c.theme.amb);
-    for (const [id, k] of [['tab-c1', 'hillbomb'], ['tab-dragon', 'dragon'], ['tab-slot3', 'slot3']]) {
+    for (const [id, k] of [['tab-c1', 'hillbomb'], ['tab-c2', 'shortfuse'], ['tab-c3', 'baoout']]) {
       $(id).setAttribute('aria-selected', String(k === key));
     }
   }
 
   /* ---------------- wiring ---------------- */
   $('tab-c1').onclick = () => applyConcept('hillbomb');
-  $('tab-dragon').onclick = () => applyConcept('dragon');
-  $('tab-slot3').onclick = () => applyConcept('slot3');
+  $('tab-c2').onclick = () => applyConcept('shortfuse');
+  $('tab-c3').onclick = () => applyConcept('baoout');
   $('spinBtn').onclick = spin;
   $('betUp').onclick = () => { betIdx = Math.min(BETS.length - 1, betIdx + 1); money($('betVal'), BETS[betIdx]); };
   $('betDn').onclick = () => { betIdx = Math.max(0, betIdx - 1); money($('betVal'), BETS[betIdx]); };
   $('turboBtn').onclick = () => { turbo = !turbo; $('turboBtn').classList.toggle('turboOn', turbo); };
   $('autoBtn').onclick = () => toast('Auto, menus, buy screen — chrome only in the mock; wired in the real build.');
-  $('buyBtn').onclick = () => toast('Buy menu opens here in the real build — the button is the point.');
+  $('buyBtn').onclick = () => {
+    const c = CONCEPTS[current];
+    if (spinning) return;
+    if (!c.buys) { toast(c.empty ? 'This concept is coming soon.' : 'The buy menu arrives with this concept’s full design.'); return; }
+    renderBuyMenu(c);
+    $('buyMenu').hidden = false;
+  };
+  $('bmClose').onclick = () => { $('buyMenu').hidden = true; };
+  $('buyMenu').onclick = (e) => { if (e.target === $('buyMenu')) $('buyMenu').hidden = true; };
   $('menuBtn').onclick = () => toast('Game info / settings live here in the real build.');
-  addEventListener('keydown', (e) => { if (e.code === 'Space' && !e.repeat) { e.preventDefault(); spin(); } });
+  addEventListener('keydown', (e) => {
+    if (e.code === 'Space' && !e.repeat) { e.preventDefault(); spin(); }
+    if (e.code === 'Escape') $('buyMenu').hidden = true;
+  });
 
   applyConcept('hillbomb');
 })();
