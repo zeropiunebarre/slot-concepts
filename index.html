@@ -1654,18 +1654,22 @@
     balance -= betV;
     money($('balVal'), balance);
     money($('winVal'), 0);
-    const total = await runBase(c, betV, {});
-    balance += total;
-    money($('balVal'), balance);
-    showFloatWin(total);
-    if (meterPct >= 100) {
-      const m = document.querySelector('.meter');
-      m.classList.add('full');
-      toast(c.meterLabel.replace(/&mdash;/, '') + ' FULL — feature triggers here in the real game');
-      setTimeout(() => { m.classList.remove('full'); meterPct = 0; $('meterFill').style.height = '0%'; }, 1600);
+    try {
+      const total = await runBase(c, betV, {});
+      balance += total;
+      money($('balVal'), balance);
+      showFloatWin(total);
+      if (meterPct >= 100) {
+        const m = document.querySelector('.meter');
+        m.classList.add('full');
+        toast(c.meterLabel.replace(/&mdash;/, '') + ' FULL — feature triggers here in the real game');
+        setTimeout(() => { m.classList.remove('full'); meterPct = 0; $('meterFill').style.height = '0%'; }, 1600);
+      }
+    } finally {
+      // a crashed round must never leave the page dead
+      spinning = false;
+      $('spinBtn').disabled = false;
     }
-    spinning = false;
-    $('spinBtn').disabled = false;
   }
 
   /* ---------------- bonus-buy menu ---------------- */
@@ -1681,14 +1685,18 @@
     balance -= cost;
     money($('balVal'), balance);
     money($('winVal'), 0);
-    let total = 0;
-    if (buy.run === 'bonus') total = await runBonus(c, betV, buy.opts || {});
-    else total = await runBase(c, betV, buy.opts || {});
-    balance += total;
-    money($('balVal'), balance);
-    showFloatWin(total);
-    spinning = false;
-    $('spinBtn').disabled = false;
+    try {
+      let total = 0;
+      if (buy.run === 'bonus') total = await runBonus(c, betV, buy.opts || {});
+      else total = await runBase(c, betV, buy.opts || {});
+      balance += total;
+      money($('balVal'), balance);
+      showFloatWin(total);
+    } finally {
+      // a crashed round must never leave the page dead
+      spinning = false;
+      $('spinBtn').disabled = false;
+    }
   }
   function renderBuyMenu(c) {
     $('bmTitle').textContent = c.name + ' — BONUS BUY';
@@ -1801,6 +1809,9 @@
 
   /* ---------------- concept switch ---------------- */
   function applyConcept(key) {
+    // switching concepts mid-round would rebuild the board under the running
+    // round and crash it (leaving `spinning` stuck true = dead page)
+    if (spinning) { toast('Let the round finish first'); return; }
     current = key;
     const c = CONCEPTS[key];
     const f = $('frame');
